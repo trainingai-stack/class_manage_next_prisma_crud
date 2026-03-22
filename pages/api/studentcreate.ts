@@ -14,5 +14,5 @@ export default async (req: NextApiRequest, res: NextApiResponse<Data>)=> {
     const studentCreate=await prisma.student.create({data:req.body})
     console.log(studentCreate);
     
-    return res.status(201).json({message:'Student saved successu',student:studentCreate})
+    return res.status(201).json({message:'Student saved successfully',student:studentCreate})
 }

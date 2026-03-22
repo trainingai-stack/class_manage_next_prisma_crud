@@ -1,39 +1,50 @@
 import styles from '../styles/Home.module.scss'
 import StudentForm from '../component/studentForm';
 import { prisma } from '../lib/prisma';
-import { GetStaticProps } from 'next'
+import { GetServerSideProps } from 'next'
 import { Student } from '.prisma/client';
 import React, { useState,useEffect } from 'react';
 import { MdEdit,MdOutlineDeleteOutline } from "react-icons/md";
 import Link from 'next/link';
 
-export const getStaticProps: GetStaticProps = async (ctx) => {
-    const students:Student[] = await prisma.student.findMany()
+export const getServerSideProps: GetServerSideProps = async (ctx) => {
+    const students = await prisma.student.findMany({
+        include: {
+            classStudents: {
+                include: {
+                    class: true
+                }
+            }
+        }
+    })
   
     return {
         props: {
-            students:students
+            students: JSON.parse(JSON.stringify(students))
         }
     }
 }
 type PropType ={
-    students:Student[]
+    students:any[]
 }
 type checkID ={
     id?:string|number
 }
-type studentType = checkID & Omit<Student, "id">
+type studentType = checkID & Partial<Omit<Student, "id">>
 
 const Student = (props:PropType) => {
     const {students} = props
     
-    const [studentList, setStudentList] = useState<Student[]>([])
+    const [studentList, setStudentList] = useState<any[]>([])
 
     const [studentDetails,setStudentDetails] = useState<studentType>({
         id:'',
         name:'',
         roll_no:0,
-        city:''
+        city:'',
+        gender:'',
+        age:null,
+        specialCase:''
         })
 
     useEffect(()=>{
@@ -50,16 +61,16 @@ const Student = (props:PropType) => {
        let yo= studentListDemo.filter((c=>c.id !== id))
         setStudentList(yo)
     }
-    const onUpdate=(id:number)=>{
-       let yo = studentList.filter((c=>c.id === id))
-       if(yo.length > 0){
+    const onUpdate=(student:any)=>{
         setStudentDetails({
-            id:id,
-            name:yo[0].name,
-            roll_no:yo[0].roll_no,
-            city:yo[0].city
+            id:student.id,
+            name:student.name,
+            roll_no:student.roll_no,
+            city:student.city,
+            gender:student.gender || '',
+            age:student.age || null,
+            specialCase:student.specialCase || ''
         })
-       } 
     }
     
     return (
@@ -67,9 +78,14 @@ const Student = (props:PropType) => {
           <div className={styles.formDiv}>
               <div className={styles.formHeader}>
                   <h2>Student Management</h2>
-                  <Link href="/" className={styles.backButton}>
-                      Back to Home
-                  </Link>
+                  <div style={{display:'flex',gap:'10px'}}>
+                      <Link href="/class" passHref>
+                          <a className={styles.backButton}>Manage Classes</a>
+                      </Link>
+                      <Link href="/" passHref>
+                          <a className={styles.backButton}>Back to Home</a>
+                      </Link>
+                  </div>
               </div>
               <StudentForm 
                   setStudentList={setStudentList}
@@ -87,8 +103,11 @@ const Student = (props:PropType) => {
                       <tr>
                          <th>ID</th>
                          <th>Name</th>
-                         <th>Roll no</th>
+                         <th>Roll No</th>
                          <th>City</th>
+                         <th>Gender</th>
+                         <th>Age</th>
+                         <th>Classes</th>
                          <th>Edit</th>
                          <th>Delete</th>
                       </tr>
@@ -100,8 +119,16 @@ const Student = (props:PropType) => {
                               <td>{c.name}</td>
                               <td>{c.roll_no}</td>
                               <td>{c.city}</td>
-                              <td><MdEdit onClick={id=>onUpdate(c.id)} /></td>
-                              <td><MdOutlineDeleteOutline onClick={id=>onDelete(c.id)} /></td>
+                              <td>{c.gender || '-'}</td>
+                              <td>{c.age || '-'}</td>
+                              <td>
+                                  {c.classStudents && c.classStudents.length > 0 
+                                      ? c.classStudents.map((cs:any) => cs.class.name).join(', ')
+                                      : '-'
+                                  }
+                              </td>
+                              <td><MdEdit onClick={()=>onUpdate(c)} /></td>
+                              <td><MdOutlineDeleteOutline onClick={()=>onDelete(c.id)} /></td>
                           </tr>
                       ))}
                   </tbody>
