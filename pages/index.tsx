@@ -14,13 +14,17 @@ export default function()  {
 
       <main className={styles.main}>
         <section className={styles.home}>
-          <Link href='/student'>
-         <button>Student Data</button>
-         </Link>
+          <div className={styles.heroContent}>
+            <h1 className={styles.title}>Welcome to Student Management System</h1>
+            <p className={styles.subtitle}>Manage your student data with ease and efficiency</p>
+            <Link href='/student'>
+              <button className={styles.primaryButton}>
+                Get Started
+              </button>
+            </Link>
+          </div>
         </section>
       </main>
-
-     
     </div>
   )
 }

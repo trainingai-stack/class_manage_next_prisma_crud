@@ -16,7 +16,6 @@ const StudentForm = (props:propType) => {
     const {setStudentList,studentList,setStudentDetails,studentDetails} =props
     
     const {id,name,roll_no,city} = studentDetails
-    console.log(typeof(id),id);
     
     const onChange=(e:React.ChangeEvent<HTMLInputElement>)=>{
         setStudentDetails({
@@ -35,7 +34,6 @@ const StudentForm = (props:propType) => {
               body:body
           })
           const data = await res.json()
-          console.log(data);
           if(data.student){
               setStudentList(prev=>[...prev,data.student])
           }
@@ -54,17 +52,15 @@ const StudentForm = (props:propType) => {
         studentListt[index].roll_no=roll_no
         studentListt[index].city = city
         setStudentList(studentListt)
-        
-          
         }
           
     }
     return (
-       <form onSubmit={onSubmit} action="">
-           <input type="text" name="name" onChange={onChange} value={name} placeholder='name' />
-           <input type="number" name="roll_no" onChange={onChange} value={roll_no || ""}  placeholder='roll no' />
-           <input type="text" name="city" onChange={onChange} value={city} placeholder='city' />
-           <input type="submit" value="save" />
+       <form onSubmit={onSubmit}>
+           <input type="text" name="name" onChange={onChange} value={name} placeholder='Student Name' required />
+           <input type="number" name="roll_no" onChange={onChange} value={roll_no || ""}  placeholder='Roll Number' required />
+           <input type="text" name="city" onChange={onChange} value={city} placeholder='City' required />
+           <input type="submit" value={id ? 'Update Student' : 'Add Student'} />
        </form>
     )
 }

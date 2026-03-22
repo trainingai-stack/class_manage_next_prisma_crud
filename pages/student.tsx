@@ -5,6 +5,7 @@ import { GetStaticProps } from 'next'
 import { Student } from '.prisma/client';
 import React, { useState,useEffect } from 'react';
 import { MdEdit,MdOutlineDeleteOutline } from "react-icons/md";
+import Link from 'next/link';
 
 export const getStaticProps: GetStaticProps = async (ctx) => {
     const students:Student[] = await prisma.student.findMany()
@@ -24,7 +25,6 @@ type checkID ={
 type studentType = checkID & Omit<Student, "id">
 
 const Student = (props:PropType) => {
-    console.log(props);
     const {students} = props
     
     const [studentList, setStudentList] = useState<Student[]>([])
@@ -65,6 +65,12 @@ const Student = (props:PropType) => {
     return (
        <section className={styles.student}>
           <div className={styles.formDiv}>
+              <div className={styles.formHeader}>
+                  <h2>Student Management</h2>
+                  <Link href="/" className={styles.backButton}>
+                      Back to Home
+                  </Link>
+              </div>
               <StudentForm 
                   setStudentList={setStudentList}
                   studentList={studentList}
@@ -72,7 +78,11 @@ const Student = (props:PropType) => {
                   studentDetails={studentDetails} />
           </div>
           <div className={styles.studentList}>
-              <table >
+              <div className={styles.tableHeader}>
+                  <h2>Student List</h2>
+                  <span className={styles.studentCount}>{studentList.length} students</span>
+              </div>
+              <table>
                   <thead>
                       <tr>
                          <th>ID</th>
