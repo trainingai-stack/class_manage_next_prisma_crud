@@ -18,7 +18,10 @@ export default async (req: NextApiRequest, res: NextApiResponse<Data>)=> {
         data:{
             name:updatedData.name,
             roll_no:updatedData.roll_no,
-            city:updatedData.city 
+            city:updatedData.city,
+            gender:updatedData.gender,
+            age:updatedData.age,
+            specialCase:updatedData.specialCase
         }
     })
     

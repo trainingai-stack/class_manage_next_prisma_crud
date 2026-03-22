@@ -57,6 +57,18 @@ $mobile:500px;
         }
       }
       
+      .buttonGroup {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+        
+        @include mobile() {
+          flex-direction: column;
+          align-items: center;
+        }
+      }
+      
       .primaryButton {
         height: 50px;
         padding: 0 40px;
@@ -74,6 +86,34 @@ $mobile:500px;
         &:hover {
           transform: translateY(-2px);
           box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+        
+        &:active {
+          transform: translateY(0);
+        }
+        
+        @include mobile() {
+          width: 100%;
+          font-size: 1rem;
+        }
+      }
+      
+      .secondaryButton {
+        height: 50px;
+        padding: 0 40px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        border-radius: 25px;
+        background: white;
+        color: #667eea;
+        cursor: pointer;
+        border: 2px solid #667eea;
+        outline: none;
+        transition: all 0.3s ease;
+        
+        &:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
         }
         
         &:active {
@@ -163,9 +203,9 @@ section.student{
       flex-direction: column;
       gap: 1.5rem;
       
-      input[type=text],input[type=number]{
+      input[type=text],input[type=number], select, textarea{
         width: 100%;
-        height: 50px;
+        min-height: 50px;
         outline: none;
         border: 2px solid #e2e8f0;
         font-size: 1rem;
@@ -173,6 +213,7 @@ section.student{
         border-radius: 10px;
         transition: all 0.3s ease;
         background: #f7fafc;
+        font-family: inherit;
         
         &:focus {
           border-color: #667eea;
@@ -184,6 +225,23 @@ section.student{
           color: #a0aec0;
           font-size: 0.95rem;
         }
+      }
+      
+      select {
+        cursor: pointer;
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23a0aec0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 1rem center;
+        background-size: 1rem 1rem;
+        padding-right: 2.5rem;
+      }
+      
+      textarea {
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+        resize: vertical;
+        min-height: 80px;
       }
       
       input[type=submit]{
@@ -360,9 +418,321 @@ section.student{
 
 
 
+.tabButton {
+  padding: 0.5rem 1rem;
+  border: 2px solid #667eea;
+  background: white;
+  color: #667eea;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    background: #667eea;
+    color: white;
+  }
+  
+  &.activeTab {
+    background: #667eea;
+    color: white;
+  }
+}
+
+.badge {
+  padding: 0.25rem 0.5rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  
+  &.adminBadge {
+    background: #e3f2fd;
+    color: #1976d2;
+  }
+  
+  &.interestBadge {
+    background: #f3e5f5;
+    color: #7b1fa2;
+  }
+}
+
+.classDetail {
+  width: 100%;
+  min-height: 100vh;
+  padding: 2rem;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  
+  .classHeader {
+    background: white;
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+    h1 {
+      margin: 0 0 0.5rem 0;
+      color: #2d3748;
+    }
+    
+    p {
+      margin: 0.5rem 0 0 0;
+      color: #718096;
+    }
+    
+    .backButton {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #667eea;
+      background: white;
+      border: 2px solid #667eea;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      
+      &:hover {
+        background: #667eea;
+        color: white;
+      }
+    }
+  }
+  
+  .classContent {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+  
+  .section {
+    background: white;
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    
+    .sectionHeader {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      
+      h2 {
+        margin: 0;
+        color: #2d3748;
+      }
+      
+      .exportButton {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: white;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        
+        &:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+      }
+    }
+    
+    h2 {
+      margin: 0 0 1.5rem 0;
+      color: #2d3748;
+    }
+    
+    .addStudentForm {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      
+      select, input {
+        flex: 1;
+        min-width: 200px;
+        height: 50px;
+        outline: none;
+        border: 2px solid #e2e8f0;
+        font-size: 1rem;
+        padding: 0 1rem;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+        background: #f7fafc;
+        font-family: inherit;
+        
+        &:focus {
+          border-color: #667eea;
+          background: white;
+        }
+      }
+      
+      .actionButton {
+        height: 50px;
+        padding: 0 1.5rem;
+        font-size: 1rem;
+        font-weight: 600;
+        border: none;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        
+        &:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+      }
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      
+      thead {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        
+        th {
+          padding: 1rem;
+          text-align: left;
+          font-weight: 600;
+          font-size: 0.875rem;
+          color: white;
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
+        }
+      }
+      
+      tbody {
+        tr {
+          transition: all 0.3s ease;
+          
+          &:hover {
+            background: #f7fafc;
+          }
+          
+          td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+            color: #2d3748;
+            font-size: 0.95rem;
+            
+            svg {
+              cursor: pointer;
+              transition: all 0.3s ease;
+              
+              &:hover {
+                transform: scale(1.2);
+                color: #e53e3e;
+              }
+            }
+          }
+          
+          &:last-child {
+            td {
+              border-bottom: none;
+            }
+          }
+        }
+      }
+    }
+    
+    .leadersList {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      
+      .leaderCard {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem 1.5rem;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        
+        .leaderName {
+          font-weight: 600;
+          font-size: 1rem;
+        }
+        
+        .leaderRole {
+          background: rgba(255, 255, 255, 0.2);
+          padding: 0.25rem 0.75rem;
+          border-radius: 12px;
+          font-size: 0.875rem;
+        }
+        
+        svg {
+          cursor: pointer;
+          transition: all 0.3s ease;
+          
+          &:hover {
+            transform: scale(1.2);
+          }
+        }
+      }
+      
+      .emptyMessage {
+        color: #718096;
+        font-style: italic;
+      }
+    }
+    
+    .leaderBadge {
+      display: inline-block;
+      padding: 0.25rem 0.5rem;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-right: 0.25rem;
+    }
+  }
+}
+
 @media (max-width: 600px) {
   .grid {
     width: 100%;
     flex-direction: column;
+  }
+  
+  .classDetail {
+    padding: 1rem;
+    
+    .classHeader {
+      flex-direction: column;
+      text-align: center;
+      gap: 1rem;
+    }
+    
+    .section {
+      .addStudentForm {
+        flex-direction: column;
+        
+        select, input, .actionButton {
+          width: 100%;
+        }
+      }
+    }
   }
 }

@@ -10,17 +10,48 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model Movie {
-  id Int @id @default(autoincrement())
-  title String
-  year Int
-  description String 
-  slug String
-}
-
 model Student {
   id Int @id @default(autoincrement())
   name String
   roll_no Int
   city String
+  gender String?
+  age Int?
+  specialCase String?
+  classStudents ClassStudent[]
+  classLeaders ClassLeader[]
+  createdAt DateTime @default(now())
+}
+
+model Class {
+  id Int @id @default(autoincrement())
+  name String
+  type String // ADMINISTRATIVE or INTEREST
+  description String?
+  classStudents ClassStudent[]
+  classLeaders ClassLeader[]
+  createdAt DateTime @default(now())
+}
+
+model ClassStudent {
+  id Int @id @default(autoincrement())
+  studentId Int
+  classId Int
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  class Class @relation(fields: [classId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  
+  @@unique([studentId, classId])
+}
+
+model ClassLeader {
+  id Int @id @default(autoincrement())
+  studentId Int
+  classId Int
+  role String
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  class Class @relation(fields: [classId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  
+  @@unique([studentId, classId, role])
 }
