@@ -21,7 +21,7 @@ $mobile:500px;
   
   section.home {
     width: 100%;
-    max-width: 800px;
+    max-width: 900px;
     
     .heroContent {
       text-align: center;
@@ -57,6 +57,57 @@ $mobile:500px;
         }
       }
       
+      .navCards {
+        display: flex;
+        gap: 2rem;
+        justify-content: center;
+        margin-top: 2rem;
+        
+        @include mobile() {
+          flex-direction: column;
+          gap: 1rem;
+        }
+        
+        a {
+          text-decoration: none;
+        }
+        
+        .navCard {
+          width: 220px;
+          padding: 2rem;
+          background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
+          border-radius: 16px;
+          transition: all 0.3s ease;
+          cursor: pointer;
+          
+          &:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            
+            h3, p {
+              color: white;
+            }
+          }
+          
+          .navCardIcon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+          }
+          
+          h3 {
+            font-size: 1.25rem;
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+          }
+          
+          p {
+            font-size: 0.875rem;
+            color: #718096;
+          }
+        }
+      }
+      
       .primaryButton {
         height: 50px;
         padding: 0 40px;
@@ -89,9 +140,7 @@ $mobile:500px;
   }
 }
 
-
-
-section.student{
+section.student {
   width: 100%;
   height: auto;
   min-height: 100vh;
@@ -99,18 +148,18 @@ section.student{
   padding: 2rem;
   background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
   
-  @include mobile(){
+  @include mobile() {
     flex-direction: column;
     padding: 1rem;
   }
   
-  .formDiv{
+  .formDiv {
     width: 30%;
     display: flex;
     flex-direction: column;
     margin: 20px 20px 0 20px;
     
-    @include mobile(){
+    @include mobile() {
       width: 90%;
       margin-top: 20px;
     }
@@ -153,7 +202,107 @@ section.student{
       }
     }
     
-    form{
+    .student-form {
+      width: 100%;
+      padding: 2rem;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      
+      .form-row {
+        display: flex;
+        gap: 1rem;
+        
+        &.full-width {
+          flex-direction: column;
+        }
+        
+        input[type=text], input[type=number], select {
+          flex: 1;
+          height: 45px;
+          outline: none;
+          border: 2px solid #e2e8f0;
+          font-size: 0.95rem;
+          padding: 0 1rem;
+          border-radius: 10px;
+          transition: all 0.3s ease;
+          background: #f7fafc;
+          
+          &:focus {
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+          }
+          
+          &::placeholder {
+            color: #a0aec0;
+          }
+        }
+        
+        select {
+          cursor: pointer;
+          appearance: none;
+          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23667eea' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+          background-repeat: no-repeat;
+          background-position: right 1rem center;
+          padding-right: 2.5rem;
+        }
+        
+        textarea {
+          width: 100%;
+          outline: none;
+          border: 2px solid #e2e8f0;
+          font-size: 0.95rem;
+          padding: 0.75rem 1rem;
+          border-radius: 10px;
+          transition: all 0.3s ease;
+          background: #f7fafc;
+          resize: vertical;
+          min-height: 80px;
+          font-family: inherit;
+          
+          &:focus {
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+          }
+          
+          &::placeholder {
+            color: #a0aec0;
+          }
+        }
+      }
+      
+      .submit-btn {
+        width: 100%;
+        height: 50px;
+        outline: none;
+        border: none;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        margin-top: 0.5rem;
+        
+        &:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+        
+        &:active {
+          transform: translateY(0);
+        }
+      }
+    }
+    
+    form {
       width: 100%;
       padding: 2rem;
       background: white;
@@ -163,7 +312,7 @@ section.student{
       flex-direction: column;
       gap: 1.5rem;
       
-      input[type=text],input[type=number]{
+      input[type=text], input[type=number] {
         width: 100%;
         height: 50px;
         outline: none;
@@ -186,7 +335,7 @@ section.student{
         }
       }
       
-      input[type=submit]{
+      input[type=submit] {
         width: 100%;
         height: 50px;
         outline: none;
@@ -212,13 +361,13 @@ section.student{
     }
   }
   
-  .studentList{
+  .studentList {
     width: 70%;
     height: auto;
     min-height: 100vh;
     padding: 20px;
     
-    @include mobile(){
+    @include mobile() {
       width: 90%;
       padding: 0;
       margin: 20px auto;
@@ -253,7 +402,7 @@ section.student{
       }
     }
     
-    table{
+    table {
       width: 100%;
       border-collapse: separate;
       border-spacing: 0;
@@ -266,13 +415,14 @@ section.student{
         background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
         
         th {
-          padding: 1.25rem 1rem;
+          padding: 1.25rem 0.75rem;
           text-align: left;
           font-weight: 600;
-          font-size: 0.95rem;
+          font-size: 0.85rem;
           color: white;
           text-transform: uppercase;
           letter-spacing: 0.05em;
+          white-space: nowrap;
           
           &:first-child {
             border-top-left-radius: 16px;
@@ -290,58 +440,317 @@ section.student{
           
           &:hover {
             background: #f7fafc;
-            transform: scale(1.01);
           }
           
           td {
-            padding: 1.25rem 1rem;
+            padding: 1rem 0.75rem;
             text-align: left;
             border-bottom: 1px solid #e2e8f0;
             color: #2d3748;
-            font-size: 0.95rem;
-            
-            svg {
-              cursor: pointer;
-              transition: all 0.3s ease;
-              
-              &:hover {
-                transform: scale(1.2);
-              }
-            }
-            
-            &:last-child {
-              svg {
-                color: #e53e3e;
-                
-                &:hover {
-                  color: #c53030;
-                }
-              }
-            }
-            
-            &:nth-last-child(2) {
-              svg {
-                color: #667eea;
-                
-                &:hover {
-                  color: #5a67d8;
-                }
-              }
-            }
+            font-size: 0.9rem;
           }
           
           &:last-child {
             td {
               border-bottom: none;
-              
-              &:first-child {
-                border-bottom-left-radius: 16px;
-              }
-              
-              &:last-child {
-                border-bottom-right-radius: 16px;
-              }
             }
+          }
+        }
+      }
+    }
+    
+    .actionBtns {
+      display: flex;
+      gap: 0.5rem;
+      
+      .editBtn, .deleteBtn {
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 1.25rem;
+      }
+      
+      .editBtn {
+        color: #667eea;
+        
+        &:hover {
+          color: #5a67d8;
+          transform: scale(1.2);
+        }
+      }
+      
+      .deleteBtn {
+        color: #e53e3e;
+        
+        &:hover {
+          color: #c53030;
+          transform: scale(1.2);
+        }
+      }
+    }
+    
+    .classTag {
+      display: inline-block;
+      padding: 0.25rem 0.5rem;
+      font-size: 0.75rem;
+      border-radius: 4px;
+      margin-right: 0.25rem;
+    }
+    
+    .adminTag {
+      background: #ebf8ff;
+      color: #3182ce;
+    }
+    
+    .interestTag {
+      background: #f0fff4;
+      color: #38a169;
+    }
+  }
+}
+
+.classSection {
+  width: 100%;
+  min-height: 100vh;
+  padding: 2rem;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  
+  @include mobile() {
+    padding: 1rem;
+  }
+  
+  .formDiv {
+    max-width: 500px;
+    margin: 0 auto 2rem;
+    
+    .formHeader {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      
+      h2 {
+        margin: 0;
+        font-size: 1.75rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      
+      .backButton {
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #667eea;
+        background: white;
+        border: 2px solid #667eea;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        
+        &:hover {
+          background: #667eea;
+          color: white;
+        }
+      }
+    }
+    
+    .addBtn {
+      width: 100%;
+      height: 50px;
+      border: 2px dashed #667eea;
+      background: white;
+      color: #667eea;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      
+      &:hover {
+        background: #667eea;
+        color: white;
+        border-style: solid;
+      }
+    }
+    
+    .classForm {
+      padding: 1.5rem;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      
+      input, select {
+        height: 45px;
+        border: 2px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 0 1rem;
+        font-size: 1rem;
+        outline: none;
+        transition: all 0.3s ease;
+        
+        &:focus {
+          border-color: #667eea;
+        }
+      }
+      
+      .formBtns {
+        display: flex;
+        gap: 1rem;
+        
+        input[type=submit], button {
+          flex: 1;
+          height: 45px;
+          border: none;
+          border-radius: 8px;
+          font-size: 1rem;
+          font-weight: 600;
+          cursor: pointer;
+          transition: all 0.3s ease;
+        }
+        
+        input[type=submit] {
+          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          color: white;
+          
+          &:hover {
+            transform: translateY(-2px);
+          }
+        }
+        
+        button {
+          background: #e2e8f0;
+          color: #4a5568;
+          
+          &:hover {
+            background: #cbd5e0;
+          }
+        }
+      }
+    }
+  }
+  
+  .classList {
+    max-width: 1200px;
+    margin: 0 auto;
+    
+    .tableHeader {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      
+      h2 {
+        margin: 0;
+        font-size: 1.75rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      
+      .classCount {
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #667eea;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(102, 126, 234, 0.2);
+      }
+    }
+    
+    .classGrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    
+    .classCard {
+      background: white;
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      
+      &:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      }
+      
+      .classCardHeader {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+        
+        .cardActions {
+          display: flex;
+          gap: 0.5rem;
+          
+          .editBtn, .deleteBtn {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.25rem;
+          }
+          
+          .editBtn {
+            color: #667eea;
+            
+            &:hover {
+              color: #5a67d8;
+            }
+          }
+          
+          .deleteBtn {
+            color: #e53e3e;
+            
+            &:hover {
+              color: #c53030;
+            }
+          }
+        }
+      }
+      
+      h3 {
+        margin: 0 0 1rem;
+        font-size: 1.25rem;
+        color: #2d3748;
+      }
+      
+      .classCardFooter {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 1rem;
+        border-top: 1px solid #e2e8f0;
+        
+        span {
+          color: #718096;
+          font-size: 0.9rem;
+          display: flex;
+          align-items: center;
+          gap: 0.25rem;
+        }
+        
+        .viewBtn {
+          padding: 0.5rem 1rem;
+          font-size: 0.875rem;
+          font-weight: 600;
+          color: white;
+          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          border-radius: 8px;
+          text-decoration: none;
+          transition: all 0.3s ease;
+          
+          &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
           }
         }
       }
@@ -349,16 +758,388 @@ section.student{
   }
 }
 
+.adminBadge {
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 20px;
+  background: #ebf8ff;
+  color: #3182ce;
+}
 
+.interestBadge {
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 20px;
+  background: #f0fff4;
+  color: #38a169;
+}
 
-
-
-
-
-
-
-
-
+.classDetail {
+  width: 100%;
+  min-height: 100vh;
+  padding: 2rem;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  
+  @include mobile() {
+    padding: 1rem;
+  }
+  
+  .detailHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto 1.5rem;
+    
+    .headerLeft {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      
+      h1 {
+        margin: 0;
+        font-size: 2rem;
+        color: #2d3748;
+      }
+    }
+    
+    .backButton {
+      padding: 0.5rem 1rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #667eea;
+      background: white;
+      border: 2px solid #667eea;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      
+      &:hover {
+        background: #667eea;
+        color: white;
+      }
+    }
+  }
+  
+  .headerActions {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    max-width: 1200px;
+    margin: 0 auto 2rem;
+    
+    @include mobile() {
+      flex-wrap: wrap;
+    }
+    
+    .addBtn, .leaderBtn, .exportBtn {
+      padding: 0.75rem 1.5rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .addBtn {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+      }
+    }
+    
+    .leaderBtn {
+      background: #f6e05e;
+      color: #744210;
+      
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(246, 224, 94, 0.4);
+      }
+    }
+    
+    .exportBtn {
+      background: #48bb78;
+      color: white;
+      
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(72, 187, 120, 0.4);
+      }
+    }
+  }
+  
+  .leadersSection {
+    max-width: 1200px;
+    margin: 0 auto 2rem;
+    background: white;
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    
+    h3 {
+      margin: 0 0 1rem;
+      font-size: 1.25rem;
+      color: #2d3748;
+    }
+    
+    .leadersGrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 1rem;
+    }
+    
+    .leaderCard {
+      background: #f7fafc;
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+      
+      .leaderCardHeader {
+        margin-bottom: 0.5rem;
+        
+        .positionTitle {
+          font-size: 0.875rem;
+          font-weight: 600;
+          color: #667eea;
+        }
+      }
+      
+      .leaderInfo {
+        .leaderName {
+          font-size: 1rem;
+          font-weight: 600;
+          color: #2d3748;
+        }
+      }
+      
+      .noLeader {
+        font-size: 0.875rem;
+        color: #a0aec0;
+      }
+    }
+  }
+  
+  .studentsSection {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    
+    h3 {
+      margin: 0 0 1rem;
+      font-size: 1.25rem;
+      color: #2d3748;
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      
+      th, td {
+        padding: 1rem;
+        text-align: left;
+        border-bottom: 1px solid #e2e8f0;
+      }
+      
+      th {
+        font-weight: 600;
+        color: #4a5568;
+        font-size: 0.875rem;
+        text-transform: uppercase;
+      }
+      
+      td {
+        color: #2d3748;
+      }
+      
+      .leaderTag {
+        display: inline-block;
+        padding: 0.25rem 0.5rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        background: #f6e05e;
+        color: #744210;
+        border-radius: 4px;
+      }
+      
+      .removeBtn {
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #e53e3e;
+        background: transparent;
+        border: 1px solid #e53e3e;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        
+        &:hover {
+          background: #e53e3e;
+          color: white;
+        }
+      }
+    }
+  }
+  
+  .modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    
+    .modalContent {
+      background: white;
+      border-radius: 16px;
+      width: 90%;
+      max-width: 500px;
+      max-height: 80vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .modalHeader {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid #e2e8f0;
+      
+      h3 {
+        margin: 0;
+        font-size: 1.25rem;
+        color: #2d3748;
+      }
+      
+      .closeIcon {
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: #a0aec0;
+        transition: color 0.3s ease;
+        
+        &:hover {
+          color: #2d3748;
+        }
+      }
+    }
+    
+    .modalBody {
+      padding: 1.5rem;
+      flex: 1;
+      overflow-y: auto;
+      
+      .searchInput, .positionSelect {
+        width: 100%;
+        height: 45px;
+        border: 2px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 0 1rem;
+        font-size: 1rem;
+        outline: none;
+        margin-bottom: 1rem;
+        
+        &:focus {
+          border-color: #667eea;
+        }
+      }
+      
+      .studentList {
+        max-height: 300px;
+        overflow-y: auto;
+      }
+      
+      .studentOption {
+        padding: 1rem;
+        border: 2px solid #e2e8f0;
+        border-radius: 8px;
+        margin-bottom: 0.5rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        
+        &:hover {
+          border-color: #667eea;
+          background: #f7fafc;
+        }
+        
+        &.selected {
+          border-color: #667eea;
+          background: #ebf4ff;
+        }
+        
+        .studentMeta {
+          font-size: 0.875rem;
+          color: #a0aec0;
+        }
+      }
+      
+      .noResult {
+        text-align: center;
+        color: #a0aec0;
+        padding: 2rem;
+      }
+    }
+    
+    .modalFooter {
+      display: flex;
+      gap: 1rem;
+      padding: 1.25rem 1.5rem;
+      border-top: 1px solid #e2e8f0;
+      
+      button {
+        flex: 1;
+        height: 45px;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        
+        &:first-child {
+          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          color: white;
+          
+          &:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+          }
+          
+          &:not(:disabled):hover {
+            transform: translateY(-2px);
+          }
+        }
+        
+        &.cancelBtn {
+          background: #e2e8f0;
+          color: #4a5568;
+          
+          &:hover {
+            background: #cbd5e0;
+          }
+        }
+      }
+    }
+  }
+}
 
 @media (max-width: 600px) {
   .grid {
