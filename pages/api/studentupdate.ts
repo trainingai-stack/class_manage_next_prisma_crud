@@ -13,12 +13,15 @@ export default async (req: NextApiRequest, res: NextApiResponse<Data>)=> {
     }
     const studentUpdate = await prisma.student.update({
         where:{
-            id:updatedData.id
+            id:parseInt(updatedData.id)
         },
         data:{
             name:updatedData.name,
-            roll_no:updatedData.roll_no,
-            city:updatedData.city 
+            roll_no:parseInt(updatedData.roll_no),
+            city:updatedData.city,
+            gender:updatedData.gender || null,
+            age:updatedData.age ? parseInt(updatedData.age) : null,
+            special_notes:updatedData.special_notes || null
         }
     })
     

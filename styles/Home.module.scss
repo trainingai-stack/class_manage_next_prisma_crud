@@ -57,10 +57,17 @@ $mobile:500px;
         }
       }
       
+      .buttonGroup {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      
       .primaryButton {
         height: 50px;
-        padding: 0 40px;
-        font-size: 1.1rem;
+        padding: 0 30px;
+        font-size: 1rem;
         font-weight: 600;
         border-radius: 25px;
         background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
@@ -70,6 +77,9 @@ $mobile:500px;
         outline: none;
         transition: all 0.3s ease;
         box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
         
         &:hover {
           transform: translateY(-2px);
@@ -83,6 +93,37 @@ $mobile:500px;
         @include mobile() {
           width: 100%;
           font-size: 1rem;
+          justify-content: center;
+        }
+      }
+      
+      .secondaryButton {
+        height: 50px;
+        padding: 0 30px;
+        font-size: 1rem;
+        font-weight: 600;
+        border-radius: 25px;
+        background: white;
+        color: #667eea;
+        cursor: pointer;
+        border: 2px solid #667eea;
+        outline: none;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        
+        &:hover {
+          background: #667eea;
+          color: white;
+          transform: translateY(-2px);
+          box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        @include mobile() {
+          width: 100%;
+          font-size: 1rem;
+          justify-content: center;
         }
       }
     }
@@ -163,7 +204,7 @@ section.student{
       flex-direction: column;
       gap: 1.5rem;
       
-      input[type=text],input[type=number]{
+      input[type=text],input[type=number],select,textarea{
         width: 100%;
         height: 50px;
         outline: none;
@@ -173,6 +214,7 @@ section.student{
         border-radius: 10px;
         transition: all 0.3s ease;
         background: #f7fafc;
+        font-family: inherit;
         
         &:focus {
           border-color: #667eea;
@@ -184,6 +226,22 @@ section.student{
           color: #a0aec0;
           font-size: 0.95rem;
         }
+      }
+      
+      select {
+        cursor: pointer;
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23667eea' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 1rem center;
+        padding-right: 2.5rem;
+      }
+      
+      textarea {
+        height: auto;
+        min-height: 80px;
+        padding: 1rem;
+        resize: vertical;
       }
       
       input[type=submit]{
@@ -349,16 +407,626 @@ section.student{
   }
 }
 
+// Classes Section Styles
+.classesSection {
+  min-height: 100vh;
+  padding: 2rem;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+    
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #2d3748;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .headerActions {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+  }
+  
+  .primaryButton {
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+    }
+  }
+  
+  .secondaryButton {
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 10px;
+    background: white;
+    color: #667eea;
+    cursor: pointer;
+    border: 2px solid #667eea;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      background: #667eea;
+      color: white;
+    }
+  }
+  
+  .backButton {
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #667eea;
+    background: white;
+    border: 2px solid #667eea;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    
+    &:hover {
+      background: #667eea;
+      color: white;
+    }
+  }
+  
+  .formCard {
+    background: white;
+    border-radius: 16px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    
+    h2 {
+      margin-bottom: 1.5rem;
+      color: #2d3748;
+    }
+    
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    
+    .formRow {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      
+      @include mobile() {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .formGroup {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      
+      label {
+        font-weight: 600;
+        color: #4a5568;
+      }
+      
+      input, select {
+        padding: 0.75rem 1rem;
+        border: 2px solid #e2e8f0;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        
+        &:focus {
+          border-color: #667eea;
+          outline: none;
+          box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+      }
+    }
+    
+    .formActions {
+      display: flex;
+      gap: 1rem;
+      justify-content: flex-end;
+      margin-top: 1rem;
+    }
+  }
+  
+  .classGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 1.5rem;
+  }
+  
+  .classCard {
+    background: white;
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+    }
+    
+    .classHeader {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+      
+      .classTitle {
+        h3 {
+          margin: 0 0 0.5rem 0;
+          font-size: 1.25rem;
+          color: #2d3748;
+        }
+      }
+      
+      .classActions {
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+      }
+    }
+    
+    .typeBadge {
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    
+    .adminBadge {
+      background: #c6f6d5;
+      color: #22543d;
+    }
+    
+    .interestBadge {
+      background: #feebc8;
+      color: #744210;
+    }
+    
+    .grade {
+      color: #718096;
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .description {
+      color: #4a5568;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+    
+    .classStats {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 1rem;
+      padding: 0.75rem 0;
+      border-top: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
+      
+      .stat {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: #4a5568;
+        font-size: 0.9rem;
+        
+        svg {
+          color: #667eea;
+        }
+      }
+    }
+    
+    .leadershipSection {
+      h4 {
+        margin: 0 0 0.5rem 0;
+        font-size: 0.9rem;
+        color: #718096;
+      }
+      
+      .leadershipList {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+      
+      .leadershipTag {
+        background: #e6fffa;
+        color: #234e52;
+        padding: 0.25rem 0.75rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+      }
+    }
+  }
+  
+  .manageButton {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.5rem 0.75rem;
+    background: #667eea;
+    color: white;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      background: #5a67d8;
+    }
+  }
+  
+  .iconButton {
+    padding: 0.5rem;
+    background: #f7fafc;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    color: #667eea;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      background: #667eea;
+      color: white;
+    }
+  }
+  
+  .iconButtonDanger {
+    padding: 0.5rem;
+    background: #fff5f5;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    color: #e53e3e;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      background: #e53e3e;
+      color: white;
+    }
+  }
+  
+  .emptyState {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: #718096;
+  }
+}
 
-
-
-
-
-
-
-
-
-
+// Class Detail Section Styles
+.classDetailSection {
+  min-height: 100vh;
+  padding: 2rem;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+    
+    .headerLeft {
+      .backLink {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: #667eea;
+        text-decoration: none;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+        
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+      
+      h1 {
+        margin: 0 0 0.5rem 0;
+        font-size: 2rem;
+        font-weight: 700;
+        color: #2d3748;
+      }
+    }
+    
+    .headerActions {
+      display: flex;
+      gap: 1rem;
+    }
+  }
+  
+  .typeBadge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+  
+  .adminBadge {
+    background: #c6f6d5;
+    color: #22543d;
+  }
+  
+  .interestBadge {
+    background: #feebc8;
+    color: #744210;
+  }
+  
+  .gradeInfo, .descriptionInfo {
+    color: #4a5568;
+    margin-bottom: 0.5rem;
+  }
+  
+  .exportButton {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 10px;
+    background: #48bb78;
+    color: white;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      background: #38a169;
+      transform: translateY(-2px);
+    }
+  }
+  
+  .section {
+    background: white;
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    
+    .sectionHeader {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      
+      h2 {
+        margin: 0;
+        font-size: 1.25rem;
+        color: #2d3748;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        
+        svg {
+          color: #667eea;
+        }
+      }
+    }
+    
+    .assignForm {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      
+      select {
+        flex: 1;
+        min-width: 200px;
+        padding: 0.75rem 1rem;
+        border: 2px solid #e2e8f0;
+        border-radius: 8px;
+        font-size: 1rem;
+        
+        &:focus {
+          border-color: #667eea;
+          outline: none;
+        }
+      }
+      
+      .primaryButton {
+        padding: 0.75rem 1.5rem;
+        font-size: 1rem;
+        font-weight: 600;
+        border-radius: 8px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        cursor: pointer;
+        border: none;
+        transition: all 0.3s ease;
+        
+        &:hover:not(:disabled) {
+          transform: translateY(-2px);
+          box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        &:disabled {
+          opacity: 0.5;
+          cursor: not-allowed;
+        }
+      }
+    }
+  }
+  
+  .leadershipGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1rem;
+    
+    .leadershipCard {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem;
+      background: #f7fafc;
+      border-radius: 10px;
+      border: 2px solid #e2e8f0;
+      
+      .leadershipInfo {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        
+        .roleName {
+          font-weight: 600;
+          color: #2d3748;
+        }
+        
+        .studentName {
+          font-size: 0.9rem;
+          color: #667eea;
+        }
+      }
+      
+      .removeButton {
+        padding: 0.5rem 1rem;
+        background: #fff5f5;
+        color: #e53e3e;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 0.875rem;
+        transition: all 0.3s ease;
+        
+        &:hover {
+          background: #e53e3e;
+          color: white;
+        }
+      }
+    }
+    
+    .emptyText {
+      color: #718096;
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 2rem;
+    }
+  }
+  
+  .studentTableWrapper {
+    overflow-x: auto;
+    
+    .studentTable {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      
+      thead {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        
+        th {
+          padding: 1rem;
+          text-align: left;
+          font-weight: 600;
+          font-size: 0.9rem;
+          color: white;
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
+          
+          &:first-child {
+            border-top-left-radius: 10px;
+          }
+          
+          &:last-child {
+            border-top-right-radius: 10px;
+          }
+        }
+      }
+      
+      tbody {
+        tr {
+          transition: all 0.3s ease;
+          
+          &:hover {
+            background: #f7fafc;
+          }
+          
+          td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+            color: #2d3748;
+            font-size: 0.9rem;
+            
+            .leadershipBadge {
+              background: #e6fffa;
+              color: #234e52;
+              padding: 0.25rem 0.5rem;
+              border-radius: 4px;
+              font-size: 0.8rem;
+              font-weight: 500;
+            }
+          }
+          
+          &:last-child {
+            td {
+              border-bottom: none;
+            }
+          }
+        }
+      }
+    }
+    
+    .emptyText {
+      color: #718096;
+      text-align: center;
+      padding: 2rem;
+    }
+  }
+  
+  .removeIconButton {
+    padding: 0.5rem;
+    background: #fff5f5;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    color: #e53e3e;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      background: #e53e3e;
+      color: white;
+    }
+  }
+}
 
 @media (max-width: 600px) {
   .grid {
