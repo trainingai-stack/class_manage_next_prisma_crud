@@ -2,112 +2,164 @@ import styles from '../styles/Home.module.scss'
 import StudentForm from '../component/studentForm';
 import { prisma } from '../lib/prisma';
 import { GetStaticProps } from 'next'
-import { Student } from '.prisma/client';
-import React, { useState,useEffect } from 'react';
-import { MdEdit,MdOutlineDeleteOutline } from "react-icons/md";
+import { Student, Class, ClassMembership } from '.prisma/client';
+import React, { useState, useEffect } from 'react';
+import { MdEdit, MdOutlineDeleteOutline } from "react-icons/md";
 import Link from 'next/link';
 
-export const getStaticProps: GetStaticProps = async (ctx) => {
-    const students:Student[] = await prisma.student.findMany()
-  
-    return {
-        props: {
-            students:students
+interface StudentWithClasses extends Student {
+  classMemberships: (ClassMembership & {
+    class: Class
+  })[]
+}
+
+type StudentFormType = {
+  id?: string | number
+  name: string
+  roll_no: number
+  city: string
+  gender?: string | null
+  age?: number | null
+  special_notes?: string | null
+}
+
+export const getStaticProps: GetStaticProps = async () => {
+  const students: StudentWithClasses[] = await prisma.student.findMany({
+    include: {
+      classMemberships: {
+        include: {
+          class: true
         }
+      }
     }
+  })
+
+  return {
+    props: {
+      students: students
+    },
+    revalidate: 1
+  }
 }
-type PropType ={
-    students:Student[]
+
+type PropType = {
+  students: StudentWithClasses[]
 }
-type checkID ={
-    id?:string|number
-}
-type studentType = checkID & Omit<Student, "id">
 
-const Student = (props:PropType) => {
-    const {students} = props
-    
-    const [studentList, setStudentList] = useState<Student[]>([])
+const StudentPage = (props: PropType) => {
+  const { students } = props
 
-    const [studentDetails,setStudentDetails] = useState<studentType>({
-        id:'',
-        name:'',
-        roll_no:0,
-        city:''
-        })
+  const [studentList, setStudentList] = useState<StudentWithClasses[]>([])
 
-    useEffect(()=>{
-        setStudentList(students)
-    },[students])
+  const [studentDetails, setStudentDetails] = useState<StudentFormType>({
+    id: '',
+    name: '',
+    roll_no: 0,
+    city: '',
+    gender: null,
+    age: null,
+    special_notes: null
+  })
 
-    const onDelete=async(id:number)=>{
-        const deleteId = JSON.stringify({id})
-        await fetch('/api/studentdelete',{
-            method:"DELETE",
-            body:deleteId
-        })
-        let studentListDemo = [...studentList]
-       let yo= studentListDemo.filter((c=>c.id !== id))
-        setStudentList(yo)
+  useEffect(() => {
+    setStudentList(students)
+  }, [students])
+
+  const onDelete = async (id: number) => {
+    const deleteId = JSON.stringify({ id })
+    await fetch('/api/studentdelete', {
+      method: "DELETE",
+      body: deleteId
+    })
+    let studentListDemo = [...studentList]
+    let yo = studentListDemo.filter((c => c.id !== id))
+    setStudentList(yo)
+  }
+
+  const onUpdate = (id: number) => {
+    let yo = studentList.filter((c => c.id === id))
+    if (yo.length > 0) {
+      setStudentDetails({
+        id: id,
+        name: yo[0].name,
+        roll_no: yo[0].roll_no,
+        city: yo[0].city,
+        gender: yo[0].gender,
+        age: yo[0].age,
+        special_notes: yo[0].special_notes
+      })
     }
-    const onUpdate=(id:number)=>{
-       let yo = studentList.filter((c=>c.id === id))
-       if(yo.length > 0){
-        setStudentDetails({
-            id:id,
-            name:yo[0].name,
-            roll_no:yo[0].roll_no,
-            city:yo[0].city
-        })
-       } 
-    }
-    
-    return (
-       <section className={styles.student}>
-          <div className={styles.formDiv}>
-              <div className={styles.formHeader}>
-                  <h2>Student Management</h2>
-                  <Link href="/" className={styles.backButton}>
-                      Back to Home
-                  </Link>
-              </div>
-              <StudentForm 
-                  setStudentList={setStudentList}
-                  studentList={studentList}
-                  setStudentDetails={setStudentDetails} 
-                  studentDetails={studentDetails} />
-          </div>
-          <div className={styles.studentList}>
-              <div className={styles.tableHeader}>
-                  <h2>Student List</h2>
-                  <span className={styles.studentCount}>{studentList.length} students</span>
-              </div>
-              <table>
-                  <thead>
-                      <tr>
-                         <th>ID</th>
-                         <th>Name</th>
-                         <th>Roll no</th>
-                         <th>City</th>
-                         <th>Edit</th>
-                         <th>Delete</th>
-                      </tr>
-                  </thead>
-                  <tbody>
-                      {studentList.map((c,i)=>(
-                          <tr key={i}>
-                              <td>{c.id}</td>
-                              <td>{c.name}</td>
-                              <td>{c.roll_no}</td>
-                              <td>{c.city}</td>
-                              <td><MdEdit onClick={id=>onUpdate(c.id)} /></td>
-                              <td><MdOutlineDeleteOutline onClick={id=>onDelete(c.id)} /></td>
-                          </tr>
-                      ))}
-                  </tbody>
-              </table>
-          </div>
-       </section>
-    )
+  }
+
+  const getAdministrativeClass = (student: StudentWithClasses) => {
+    const adminClass = student.classMemberships.find(m => m.class.type === 'ADMINISTRATIVE')
+    return adminClass ? adminClass.class.name : '-'
+  }
+
+  const getInterestClasses = (student: StudentWithClasses) => {
+    const interestClasses = student.classMemberships.filter(m => m.class.type === 'INTEREST')
+    return interestClasses.length > 0 ? interestClasses.map(m => m.class.name).join(', ') : '-'
+  }
+
+  return (
+    <section className={styles.student}>
+      <div className={styles.formDiv}>
+        <div className={styles.formHeader}>
+          <h2>Student Management</h2>
+          <Link href="/">
+            <a className={styles.backButton}>Back to Home</a>
+          </Link>
+        </div>
+        <StudentForm
+          setStudentList={setStudentList}
+          studentList={studentList}
+          setStudentDetails={setStudentDetails}
+          studentDetails={studentDetails} />
+      </div>
+      <div className={styles.studentList}>
+        <div className={styles.tableHeader}>
+          <h2>Student List</h2>
+          <span className={styles.studentCount}>{studentList.length} students</span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Roll no</th>
+              <th>City</th>
+              <th>Gender</th>
+              <th>Age</th>
+              <th>Admin Class</th>
+              <th>Interest Classes</th>
+              <th>Edit</th>
+              <th>Delete</th>
+            </tr>
+          </thead>
+          <tbody>
+            {studentList.map((c, i) => {
+              const adminClass = getAdministrativeClass(c)
+              const interestClasses = getInterestClasses(c)
+              return (
+                <tr key={i}>
+                  <td>{c.id}</td>
+                  <td>{c.name}</td>
+                  <td>{c.roll_no}</td>
+                  <td>{c.city}</td>
+                  <td>{c.gender || '-'}</td>
+                  <td>{c.age || '-'}</td>
+                  <td>{adminClass}</td>
+                  <td title={interestClasses !== '-' ? interestClasses : undefined}>{interestClasses}</td>
+                  <td onClick={() => onUpdate(c.id)}><MdEdit /></td>
+                  <td onClick={() => onDelete(c.id)}><MdOutlineDeleteOutline /></td>
+                </tr>
+              )
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  )
 }
-export default Student;
+
+export default StudentPage

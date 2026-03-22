@@ -23,4 +23,57 @@ model Student {
   name String
   roll_no Int
   city String
+  gender String?
+  age Int?
+  special_notes String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now())
+  
+  // 关联关系
+  classMemberships ClassMembership[]
+  
+  // 作为班干部的关系
+  leadershipRoles LeadershipRole[]
+}
+
+model Class {
+  id Int @id @default(autoincrement())
+  name String
+  type String // ADMINISTRATIVE (行政班) 或 INTEREST (兴趣班)
+  description String?
+  grade String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  // 关联关系
+  memberships ClassMembership[]
+  leadershipRoles LeadershipRole[]
+}
+
+// 学生和班级的关联表
+model ClassMembership {
+  id Int @id @default(autoincrement())
+  studentId Int
+  classId Int
+  joinedAt DateTime @default(now())
+  
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  class Class @relation(fields: [classId], references: [id], onDelete: Cascade)
+  
+  @@unique([studentId, classId])
+}
+
+// 班干部表
+model LeadershipRole {
+  id Int @id @default(autoincrement())
+  classId Int
+  studentId Int
+  role String // 如：班长、副班长、学习委员等
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  class Class @relation(fields: [classId], references: [id], onDelete: Cascade)
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  
+  @@unique([classId, role])
 }
